@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federico Castro | Backend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'landing/css/style.css' %}">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'term-green': '#00ff00',
+                        'term-black': '#0d0d0d',
+                        'term-gray': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'mono': ['"Fira Code"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
+        }
+        .box-shadow-term:hover {
+            box-shadow: 10px 10px 0px 0px rgba(0, 255, 0, 0.2);
+            transform: translate(-5px, -5px);
+            transition: all 0.2s ease;
+        }
+        .border-term {
+            border: 1px solid #00ff00;
+        }
+    </style>
+</head>
+<body class="bg-term-black text-term-green font-mono selection:bg-term-green selection:text-term-black relative">
+
+    <div class="scanline"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-term-black/90 border-b border-term-green/30 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-xl font-bold glow-text">&gt; ~/federico_castro_</span>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:underline hover:text-white transition-colors">./about</a>
+                <a href="#stack" class="hover:underline hover:text-white transition-colors">./stack</a>
+                <a href="#projects" class="hover:underline hover:text-white transition-colors">./projects</a>
+                <a href="#contact" class="hover:underline hover:text-white transition-colors">./contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex flex-col justify-center items-center pt-20 relative overflow-hidden">
+        <canvas id="particleCanvas" class="w-full"></canvas>
+        <div class="absolute bottom-20 text-center animate-pulse">
+            <p class="text-xl mb-4">Backend Developer | Python & Django Expert</p>
+            <a href="#about" class="border border-term-green px-6 py-2 hover:bg-term-green hover:text-term-black transition-all">
+                INIT_SYSTEM()
+            </a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 container mx-auto px-6">
+        <div class="border-term p-8 relative box-shadow-term bg-term-black">
+            <h2 class="text-3xl font-bold mb-6 flex items-center">
+                <span class="mr-4 text-4xl">&gt;</span> about_me.txt
+            </h2>
+            <p class="mb-4 leading-relaxed text-lg text-gray-300">
+                Backend Developer con 5 años de experiencia en sistemas empresariales de alto rendimiento.
+                Especializado en arquitecturas multi-tenant, procesamiento de datos geoespaciales y plataformas SaaS.
+            </p>
+            <p class="text-gray-400">
+                Actualmente transformando ideas en código eficiente en Visred.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="py-20 bg-term-gray/20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 flex items-center glow-text">
+                <span class="mr-4">&gt;</span> ls ./stack/
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Backend -->
+                <div class="border-term p-4 hover:bg-term-green/10 transition-colors">
+                    <h3 class="font-bold border-b border-term-green/50 mb-3 pb-2">BACKEND</h3>
+                    <ul class="text-sm space-y-2">
+                        <li>> Python 3.11+</li>
+                        <li>> Django 5.x</li>
+                        <li>> FastAPI</li>
+                        <li>> PostgreSQL / PostGIS</li>
+                        <li>> Celery / Redis</li>
+                    </ul>
+                </div>
+                 <!-- Infrastructure -->
+                 <div class="border-term p-4 hover:bg-term-green/10 transition-colors">
+                    <h3 class="font-bold border-b border-term-green/50 mb-3 pb-2">INFRA</h3>
+                    <ul class="text-sm space-y-2">
+                        <li>> Docker</li>
+                        <li>> Nginx</li>
+                        <li>> Linux</li>
+                        <li>> Git</li>
+                        <li>> AWS</li>
+                    </ul>
+                </div>
+                <!-- Frontend -->
+                <div class="border-term p-4 hover:bg-term-green/10 transition-colors">
+                    <h3 class="font-bold border-b border-term-green/50 mb-3 pb-2">FRONTEND</h3>
+                    <ul class="text-sm space-y-2">
+                        <li>> JavaScript ES6</li>
+                        <li>> HTMX</li>
+                        <li>> TailwindCSS</li>
+                        <li>> Leaflet</li>
+                        <li>> Bootstrap</li>
+                    </ul>
+                </div>
+                 <!-- Data -->
+                 <div class="border-term p-4 hover:bg-term-green/10 transition-colors">
+                    <h3 class="font-bold border-b border-term-green/50 mb-3 pb-2">DATA</h3>
+                    <ul class="text-sm space-y-2">
+                        <li>> Pandas</li>
+                        <li>> GeoPandas</li>
+                        <li>> Chart.js</li>
+                        <li>> SQL Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 container mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12 flex items-center glow-text">
+            <span class="mr-4">&gt;</span> cat ./projects.md
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="border-term p-6 box-shadow-term bg-term-black relative group">
+                <div class="absolute top-0 right-0 p-2 text-xs border-l border-b border-term-green opacity-50">PRIVATE</div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:underline">Visred Agro Platform</h3>
+                <p class="text-sm text-gray-400 mb-4">Multi-tenant SaaS | Django | PostGIS</p>
+                <p class="mb-4 text-gray-300">
+                    Plataforma agro utilizada para gestión de 300.000+ hectáreas. Integración de pipelines de datos y procesamiento geoespacial a escala.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="border border-term-green px-2 py-1">Python</span>
+                    <span class="border border-term-green px-2 py-1">Leaflet</span>
+                    <span class="border border-term-green px-2 py-1">Celery</span>
+                </div>
+            </div>
+
+             <!-- Project 2 -->
+             <div class="border-term p-6 box-shadow-term bg-term-black relative group">
+                <div class="absolute top-0 right-0 p-2 text-xs border-l border-b border-term-green opacity-50">GOV</div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:underline">Sistema GIS Provincial</h3>
+                <p class="text-sm text-gray-400 mb-4">Large Scale GIS | 2000+ Users</p>
+                <p class="mb-4 text-gray-300">
+                    Sistema integral para el Gobierno de Córdoba. Procesamiento de datos geográficos masivos y visualización en tiempo real.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="border border-term-green px-2 py-1">Django</span>
+                    <span class="border border-term-green px-2 py-1">PostGIS</span>
+                    <span class="border border-term-green px-2 py-1">Redis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 container mx-auto px-6 mb-20">
+        <div class="border-term border-dashed p-10 text-center max-w-2xl mx-auto hover:bg-term-green/5 transition-all">
+            <h2 class="text-3xl font-bold mb-6">Connect to Server? [Y/n]</h2>
+            <p class="mb-8 text-xl terminal-cursor">casttroff@gmail.com</p>
+            <div class="flex justify-center gap-6">
+                <a href="mailto:casttroff@gmail.com" class="px-8 py-3 bg-term-green text-term-black font-bold hover:bg-white transition-colors">
+                    SEND_PACKET()
+                </a>
+                <a href="https://linkedin.com/in/federico-castro-481178213" target="_blank" class="px-8 py-3 border border-term-green hover:bg-term-green hover:text-term-black transition-colors">
+                    LINKEDIN
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-6 text-xs text-gray-500 border-t border-term-green/20">
+        &copy; 2026 CAFE IN KORE DOJO. All rights reserved. // <span class="text-term-green">System.exit(0)</span>
+    </footer>
+
+    <script src="{% static 'landing/js/particle.js' %}"></script>
+    <script>
+        // Init particle system with Green Color
+        document.addEventListener('DOMContentLoaded', () => {
+            const system = new TerminalParticleSystem('particleCanvas', 'CAFE IN KORE', '#00ff00');
+        });
+    </script>
+</body>
+</html>
